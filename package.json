@@ -1,0 +1,1 @@
+{"description":"Solana token pool screener with a decision log — Long Tail Hackathon, trading track","engines":{"node":">=20"},"license":"MIT","name":"long-tail-solana-screener","scripts":{"screen":"node src/screener.mjs","start":"node src/screener.mjs"},"type":"module","version":"0.1.0"}
