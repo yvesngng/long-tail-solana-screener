@@ -20,7 +20,7 @@ so the decision log is auditable instead of a black box.
    no score without all three, so a thin pool with one big print cannot top the board.
 3. Writes `out/pools.json` (ranked board) and `out/decision-log.json`
    (one entry per pool: score breakdown + verdict + reason).
-4. Serves a static dashboard from `dashboard/` (planned; not yet built).
+4. Serves a static dashboard from `dashboard/` (single self-contained file, rebuilt with `node scripts/build-dashboard.mjs` after each run).
 
 ## Quick start
 
@@ -74,7 +74,7 @@ capped at Monitor — new pools have no track record to trust yet.
 - [x] Screener + decision log run locally
 - [ ] Free CoinGecko Analyst key (form due 2026-12-12 23:59 UTC)
 - [ ] Keyed-endpoint run + README screenshots/GIFs (2–4)
-- [ ] Static dashboard (`dashboard/`)
+- [x] Static dashboard (`dashboard/index.html`, rebuilt from the latest run)
 - [ ] ≤3 min demo video + live demo link
 - [ ] Submit by 2026-12-15 23:59 UTC (Beijing 2026-12-16 07:59)
 

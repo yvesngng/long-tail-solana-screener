@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Pool Screener — Long Tail Hackathon</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0d1117; color: #e6edf3; }
+  header { padding: 28px 20px 8px; max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p.sub { color: #8b949e; margin: 0 0 4px; font-size: 14px; }
+  p.warn { color: #f0b429; font-size: 13px; margin: 10px 0 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { background: #161b22; border: 1px solid #30363d; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .filters { max-width: 1080px; margin: 16px auto 0; padding: 0 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters button { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 8px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+  .filters button.active { background: #1f6feb; border-color: #1f6feb; }
+  main { max-width: 1080px; margin: 0 auto; padding: 12px 20px 32px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #21262d; vertical-align: top; }
+  th { color: #8b949e; font-weight: 600; white-space: nowrap; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  th.num { text-align: right; }
+  .pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; }
+  .Watch { background: #1a4d2e; color: #7ee2a8; }
+  .Monitor { background: #4d3d1a; color: #f0c674; }
+  .Skip { background: #3d2222; color: #f0887a; }
+  .bar { display: inline-block; width: 90px; height: 8px; background: #21262d; border-radius: 4px; vertical-align: middle; margin-right: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #1f6feb; }
+  .reason { color: #8b949e; font-size: 12.5px; }
+  .addr { color: #8b949e; font-size: 12px; font-family: ui-monospace, monospace; word-break: break-all; }
+  footer { max-width: 1080px; margin: 0 auto; padding: 0 20px 28px; color: #8b949e; font-size: 12.5px; line-height: 1.6; }
+  footer a { color: #58a6ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Solana Pool Screener</h1>
+  <p class="sub">Trading-track entry for the Long Tail Hackathon (Superteam &times; CoinGecko). Ranks trending Solana pools and writes down <em>why</em> — every pool gets a score, a verdict and a one-line reason.</p>
+  <p class="warn">A screening board, not a buy signal: top scores here are often thin-liquidity pools on a one-day +900% print.</p>
+  <div class="meta" id="meta"></div>
+</header>
+<div class="filters" id="filters">
+  <button data-f="All" class="active">All</button>
+  <button data-f="Watch">Watch</button>
+  <button data-f="Monitor">Monitor</button>
+  <button data-f="Skip">Skip</button>
+</div>
+<main>
+  <table>
+    <thead><tr><th>#</th><th>Pool</th><th>DEX</th><th class="num">Score</th><th>Verdict</th><th class="num">Liquidity</th><th class="num">24h vol</th><th class="num">24h chg</th><th>Why (decision log)</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<footer>
+  <p>Method: score 0–100 = liquidity depth (40) + trading activity (35) + momentum (25). Verdicts: &ge;70 Watch, 45–69 Monitor, &lt;45 Skip. Pools younger than 24h are capped at Monitor. Data is Solana-only (<code>network=solana</code>).</p>
+  <p>Data provided by CoinGecko. Source: <span id="src"></span> &middot; Generated <span id="gen"></span> &middot; <a href="https://github.com/yvesngng/long-tail-solana-screener">github.com/yvesngng/long-tail-solana-screener</a></p>
+  <p>Reproduce it: <code>cp .env.example .env</code> (optional <code>COINGECKO_API_KEY</code>) then <code>node src/screener.mjs</code>, then <code>node scripts/build-dashboard.mjs</code>.</p>
+</footer>
+<script>
+const BOARD = {
+  "generated_at": "2026-12-04T03:12:47.288Z",
+  "source": "geckoterminal-public",
+  "network": "solana",
+  "count": 20,
+  "pools": [
+    {
+      "pool": "QI / SOL",
+      "address": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
+      "dex": "pumpswap",
+      "price_usd": "0.00161891525225773826543411569332590562207077864060490477768964336",
+      "fdv_usd": "1556862.18902328",
+      "liquidity_usd": 144175.6222,
+      "volume_24h_usd": 5160034.91297391,
+      "change_24h_pct": 940.479,
+      "pool_created_at": "2026-10-09T04:48:07Z",
+      "score": {
+        "liquidity": 29,
+        "activity": 34,
+        "momentum": 25,
+        "total": 88
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $144,176 (29/40); 24h volume $5,160,035 (34/35); 24h +940.5% (25/25); pool 56d old"
+    },
+    {
+      "pool": "QTC / USDC",
+      "address": "EQp1nZgMJPkbvoYeCkrFpAUdhfzM65TvxtXdBc2BjGN5",
+      "dex": "raydium-clmm",
+      "price_usd": "40.70392425012412064394853850188",
+      "fdv_usd": "1776281.21739947",
+      "liquidity_usd": 1274135.022,
+      "volume_24h_usd": 8519862.74523385,
+      "change_24h_pct": 21.231,
+      "pool_created_at": "2026-11-12T15:26:12Z",
+      "score": {
+        "liquidity": 35,
+        "activity": 35,
+        "momentum": 18,
+        "total": 88
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $1,274,135 (35/40); 24h volume $8,519,863 (35/35); 24h +21.2% (18/25); pool 21d old"
+    },
+    {
+      "pool": "PQC / SOL",
+      "address": "6qUUCwD9fyRafora8XVmdApQBxCkbUiZTMkcYD47rWsS",
+      "dex": "pumpswap",
+      "price_usd": "0.00043672336712864560432188316496429512941565986668060104217464642",
+      "fdv_usd": "417784.858501814",
+      "liquidity_usd": 78034.8066,
+      "volume_24h_usd": 3436354.96444456,
+      "change_24h_pct": 943.494,
+      "pool_created_at": "2026-10-08T02:44:04Z",
+      "score": {
+        "liquidity": 28,
+        "activity": 33,
+        "momentum": 25,
+        "total": 86
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $78,035 (28/40); 24h volume $3,436,355 (33/35); 24h +943.5% (25/25); pool 57d old"
+    },
+    {
+      "pool": "TRUMP / USDC",
+      "address": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
+      "dex": "meteora",
+      "price_usd": "0.8354379709621221352432892763857845437178431500259659166642113",
+      "fdv_usd": "835436896.748376",
+      "liquidity_usd": 3427617.2309,
+      "volume_24h_usd": 5357194.77167194,
+      "change_24h_pct": 7.905,
+      "pool_created_at": "2025-01-18T06:53:58Z",
+      "score": {
+        "liquidity": 37,
+        "activity": 34,
+        "momentum": 14,
+        "total": 85
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $3,427,617 (37/40); 24h volume $5,357,195 (34/35); 24h +7.9% (14/25); pool 685d old"
+    },
+    {
+      "pool": "QEPE / SOL",
+      "address": "HcnmUwDt3bFLAQSyBbkaw7rN72KGH1pd6UnjxYjGiqjN",
+      "dex": "pumpswap",
+      "price_usd": "0.00265854084824054882129228357551066602842000198672715497786169548",
+      "fdv_usd": "2635092.80827038",
+      "liquidity_usd": 119913.1041,
+      "volume_24h_usd": 1862030.13274076,
+      "change_24h_pct": 884.918,
+      "pool_created_at": "2026-12-03T20:12:33Z",
+      "score": {
+        "liquidity": 29,
+        "activity": 31,
+        "momentum": 25,
+        "total": 85
+      },
+      "verdict": "Monitor",
+      "reason": "liquidity $119,913 (29/40); 24h volume $1,862,030 (31/35); 24h +884.9% (25/25); pool only 7.0h old — capped at Monitor"
+    },
+    {
+      "pool": "STRK / USDC",
+      "address": "Eq9tFRMHQ2y7pu9Cp1J8WfQMtQWxCm6KqG3E8XqHAxUg",
+      "dex": "meteora",
+      "price_usd": "0.0334631588680811402446892652243585864057663571075223556710384745",
+      "fdv_usd": "1105188.55783746",
+      "liquidity_usd": 105917.9558,
+      "volume_24h_usd": 5672701.06724749,
+      "change_24h_pct": 32.143,
+      "pool_created_at": "2026-01-15T17:21:27Z",
+      "score": {
+        "liquidity": 29,
+        "activity": 34,
+        "momentum": 21,
+        "total": 84
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $105,918 (29/40); 24h volume $5,672,701 (34/35); 24h +32.1% (21/25); pool 322d old"
+    },
+    {
+      "pool": "PQC / SOL",
+      "address": "ryQsNtFKjnEowjJvyBbBzpW79NzCizgpB98byEhHPEm",
+      "dex": "pumpswap",
+      "price_usd": "0.0000603157479746414028992843127542620747163219894788252349431562128",
+      "fdv_usd": "58106.6666854945",
+      "liquidity_usd": 19666.7255,
+      "volume_24h_usd": 3553860.4467305,
+      "change_24h_pct": 121.451,
+      "pool_created_at": "2026-12-03T03:56:10Z",
+      "score": {
+        "liquidity": 25,
+        "activity": 33,
+        "momentum": 25,
+        "total": 83
+      },
+      "verdict": "Monitor",
+      "reason": "liquidity $19,667 (25/40); 24h volume $3,553,860 (33/35); 24h +121.5% (25/25); pool only 23.3h old — capped at Monitor"
+    },
+    {
+      "pool": "OPCAT / WBTC",
+      "address": "8P3j8nWHiiHN1dNM1fj4qEzET9WbjXDHDgN6z6qnWvEP",
+      "dex": "pumpswap",
+      "price_usd": "0.000152423205609904040383053421761859276143833836569339927291893604",
+      "fdv_usd": "153094.7767",
+      "liquidity_usd": 35551.0492,
+      "volume_24h_usd": 1711463.34497708,
+      "change_24h_pct": 296.614,
+      "pool_created_at": "2026-12-03T21:20:16Z",
+      "score": {
+        "liquidity": 26,
+        "activity": 31,
+        "momentum": 25,
+        "total": 82
+      },
+      "verdict": "Monitor",
+      "reason": "liquidity $35,551 (26/40); 24h volume $1,711,463 (31/35); 24h +296.6% (25/25); pool only 5.9h old — capped at Monitor"
+    },
+    {
+      "pool": "q/acc / SOL",
+      "address": "2EMkvytHzY1ixK3A2WFqzpQQjPVz9CV8EwbpixoYADiW",
+      "dex": "pumpswap",
+      "price_usd": "0.000078798110504167502346441052465372896643331332259081281276275657",
+      "fdv_usd": "78798.1104999999",
+      "liquidity_usd": 20908.3096,
+      "volume_24h_usd": 1808561.43687954,
+      "change_24h_pct": 277.418,
+      "pool_created_at": "2026-12-03T07:40:25Z",
+      "score": {
+        "liquidity": 25,
+        "activity": 31,
+        "momentum": 25,
+        "total": 81
+      },
+      "verdict": "Monitor",
+      "reason": "liquidity $20,908 (25/40); 24h volume $1,808,561 (31/35); 24h +277.4% (25/25); pool only 19.5h old — capped at Monitor"
+    },
+    {
+      "pool": "BB84 / SOL",
+      "address": "JDr2NLW1FArFFxUGpz39xiz7mfWiVqZd8zgxWD4gHEry",
+      "dex": "raydium",
+      "price_usd": "0.000173701725111022548537904127143536850348945875569659396038831288",
+      "fdv_usd": "147593.435434147",
+      "liquidity_usd": 35489.7867,
+      "volume_24h_usd": 113608.474298811,
+      "change_24h_pct": 67.073,
+      "pool_created_at": "2026-11-07T15:59:16Z",
+      "score": {
+        "liquidity": 26,
+        "activity": 25,
+        "momentum": 25,
+        "total": 76
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $35,490 (26/40); 24h volume $113,608 (25/35); 24h +67.1% (25/25); pool 26d old"
+    },
+    {
+      "pool": "ANSEM / SOL",
+      "address": "FnzKY6x7entQ1eR3D225dQyT7ybfka4PskBMQhb8L3CC",
+      "dex": "pumpswap",
+      "price_usd": "0.0177334374247201790724455418167697715144646918831623849017959976",
+      "fdv_usd": "17686466.562875",
+      "liquidity_usd": 734911.3397,
+      "volume_24h_usd": 1280148.35360342,
+      "change_24h_pct": -6.878,
+      "pool_created_at": "2026-06-16T21:05:48Z",
+      "score": {
+        "liquidity": 34,
+        "activity": 31,
+        "momentum": 11,
+        "total": 76
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $734,911 (34/40); 24h volume $1,280,148 (31/35); 24h -6.9% (11/25); pool 170d old"
+    },
+    {
+      "pool": "USELESS / SOL",
+      "address": "Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
+      "dex": "raydium",
+      "price_usd": "0.080968123352660450607701375507568400553044828750894728772024346",
+      "fdv_usd": "80893385.9287519",
+      "liquidity_usd": 2433755.7352,
+      "volume_24h_usd": 2009993.05076924,
+      "change_24h_pct": -19.596,
+      "pool_created_at": "2026-05-01T00:03:14Z",
+      "score": {
+        "liquidity": 36,
+        "activity": 32,
+        "momentum": 8,
+        "total": 76
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $2,433,756 (36/40); 24h volume $2,009,993 (32/35); 24h -19.6% (8/25); pool 217d old"
+    },
+    {
+      "pool": "SI / NVDAx",
+      "address": "B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
+      "dex": "raydium",
+      "price_usd": "0.0171691248153304168819657729884267246251211663404240589437729737",
+      "fdv_usd": "17065339.3339162",
+      "liquidity_usd": 525824.5946,
+      "volume_24h_usd": 985669.430823094,
+      "change_24h_pct": -5.593,
+      "pool_created_at": "2026-09-21T15:45:01Z",
+      "score": {
+        "liquidity": 33,
+        "activity": 30,
+        "momentum": 11,
+        "total": 74
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $525,825 (33/40); 24h volume $985,669 (30/35); 24h -5.6% (11/25); pool 73d old"
+    },
+    {
+      "pool": "STONK / SOL",
+      "address": "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
+      "dex": "meteora",
+      "price_usd": "0.0546555443225701913679556815239375929177837339218952712795130968",
+      "fdv_usd": "41644406.770186",
+      "liquidity_usd": 602529.7622,
+      "volume_24h_usd": 5972141.18859233,
+      "change_24h_pct": -28.155,
+      "pool_created_at": "2026-08-12T10:51:40Z",
+      "score": {
+        "liquidity": 33,
+        "activity": 34,
+        "momentum": 5,
+        "total": 72
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $602,530 (33/40); 24h volume $5,972,141 (34/35); 24h -28.2% (5/25); pool 114d old"
+    },
+    {
+      "pool": "CLAUDIA / SOL",
+      "address": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+      "dex": "pumpswap",
+      "price_usd": "0.009913694294897727425208632480616283550661995410828196266197853",
+      "fdv_usd": "9380454.27809951",
+      "liquidity_usd": 482765.2896,
+      "volume_24h_usd": 2258227.60260199,
+      "change_24h_pct": -17.618,
+      "pool_created_at": "2026-10-07T01:44:30Z",
+      "score": {
+        "liquidity": 32,
+        "activity": 32,
+        "momentum": 8,
+        "total": 72
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $482,765 (32/40); 24h volume $2,258,228 (32/35); 24h -17.6% (8/25); pool 58d old"
+    },
+    {
+      "pool": "JOB / SOL",
+      "address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "dex": "pumpswap",
+      "price_usd": "0.00630127469242903134195992113106421975590018881149122844651366198",
+      "fdv_usd": "6136105.19524715",
+      "liquidity_usd": 285365.8225,
+      "volume_24h_usd": 1558742.97698798,
+      "change_24h_pct": -9.644,
+      "pool_created_at": "2026-10-27T19:13:28Z",
+      "score": {
+        "liquidity": 31,
+        "activity": 31,
+        "momentum": 10,
+        "total": 72
+      },
+      "verdict": "Watch",
+      "reason": "liquidity $285,366 (31/40); 24h volume $1,558,743 (31/35); 24h -9.6% (10/25); pool 37d old"
+    },
+    {
+      "pool": "FIONA / SOL",
+      "address": "DjbLtX1HRGZZrJgJ7CwTX6SN3D7tBLiytkGwomBUwTVB",
+      "dex": "pumpswap",
+      "price_usd": "0.000428746403959062852599810785037015790298154821381111747813944048",
+      "fdv_usd": "426878.399824517",
+      "liquidity_usd": 76181.3345,
+      "volume_24h_usd": 264635.845030303,
+      "change_24h_pct": -5.57,
+      "pool_created_at": "2026-11-19T20:53:29Z",
+      "score": {
+        "liquidity": 28,
+        "activity": 27,
+        "momentum": 11,
+        "total": 66
+      },
+      "verdict": "Monitor",
+      "reason": "liquidity $76,181 (28/40); 24h volume $264,636 (27/35); 24h -5.6% (11/25); pool 14d old"
+    },
+    {
+      "pool": "Warren / BRK.Bx",
+      "address": "3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391",
+      "dex": "raydium",
+      "price_usd": "0.0152623448581484220059987107259174961909768388314657625399374829",
+      "fdv_usd": "315767.15982",
+      "liquidity_usd": 68001.6519,
+      "volume_24h_usd": 626495.736989088,
+      "change_24h_pct": -50.8,
+      "pool_created_at": "2026-12-01T23:17:45Z",
+      "score": {
+        "liquidity": 28,
+        "activity": 29,
+        "momentum": 0,
+        "total": 57
+      },
+      "verdict": "Monitor",
+      "reason": "liquidity $68,002 (28/40); 24h volume $626,496 (29/35); 24h -50.8% (0/25); pool 2d old"
+    },
+    {
+      "pool": "Jellykit / SOL",
+      "address": "uGJxymSRLaYrFMk2PKM4x9Q2oCFmYt3cKaQDvtcjwBU",
+      "dex": "pumpswap",
+      "price_usd": "0.0001490857538346980717207438337150997485162193517390265091990177",
+      "fdv_usd": "146237.573622789",
+      "liquidity_usd": 34896.4318,
+      "volume_24h_usd": 595569.542155678,
+      "change_24h_pct": -75.506,
+      "pool_created_at": "2026-12-02T07:46:35Z",
+      "score": {
+        "liquidity": 26,
+        "activity": 29,
+        "momentum": 0,
+        "total": 55
+      },
+      "verdict": "Monitor",
+      "reason": "liquidity $34,896 (26/40); 24h volume $595,570 (29/35); 24h -75.5% (0/25); pool 2d old"
+    },
+    {
+      "pool": "TERMINUS / SPCXx",
+      "address": "4a4WEZF5XQoRYBW7JDUcHiGUP4dhSBd5VrgWoTbg1fQB",
+      "dex": "raydium",
+      "price_usd": "0.0000519329791776151643901329981319735290238291424757728455646090488",
+      "fdv_usd": "51931.5696725338",
+      "liquidity_usd": 18208.1957,
+      "volume_24h_usd": 614583.679097597,
+      "change_24h_pct": -90.072,
+      "pool_created_at": "2026-12-02T20:57:16Z",
+      "score": {
+        "liquidity": 24,
+        "activity": 29,
+        "momentum": 0,
+        "total": 53
+      },
+      "verdict": "Monitor",
+      "reason": "liquidity $18,208 (24/40); 24h volume $614,584 (29/35); 24h -90.1% (0/25); pool 1d old"
+    }
+  ]
+};
+const fmt$ = (v) => "$" + Math.round(v).toLocaleString("en-US");
+const fmtPct = (v) => (v >= 0 ? "+" : "") + v.toFixed(1) + "%";
+document.getElementById("meta").innerHTML =
+  "<span class='chip'>" + BOARD.count + " pools</span>" +
+  "<span class='chip'>Watch " + BOARD.pools.filter(p => p.verdict === "Watch").length + "</span>" +
+  "<span class='chip'>Monitor " + BOARD.pools.filter(p => p.verdict === "Monitor").length + "</span>" +
+  "<span class='chip'>Skip " + BOARD.pools.filter(p => p.verdict === "Skip").length + "</span>" +
+  "<span class='chip'>network: solana</span>";
+document.getElementById("src").textContent = BOARD.source;
+document.getElementById("gen").textContent = BOARD.generated_at;
+function render(filter) {
+  const rows = BOARD.pools.map((p, i) => ({ p, i })).filter(({ p }) => filter === "All" || p.verdict === filter);
+  document.getElementById("rows").innerHTML = rows.map(({ p, i }) =>
+    "<tr><td>" + (i + 1) + "</td>" +
+    "<td><strong>" + p.pool + "</strong><br><span class='addr'>" + p.address.slice(0, 8) + "&hellip;" + p.address.slice(-4) + "</span></td>" +
+    "<td>" + p.dex + "</td>" +
+    "<td class='num'><span class='bar'><i style='width:" + p.score.total + "%'></i></span>" + p.score.total + "<br><span class='reason'>" + p.score.liquidity + "+" + p.score.activity + "+" + p.score.momentum + "</span></td>" +
+    "<td><span class='pill " + p.verdict + "'>" + p.verdict + "</span></td>" +
+    "<td class='num'>" + fmt$(p.liquidity_usd) + "</td>" +
+    "<td class='num'>" + fmt$(p.volume_24h_usd) + "</td>" +
+    "<td class='num'>" + fmtPct(p.change_24h_pct) + "</td>" +
+    "<td class='reason'>" + p.reason + "</td></tr>"
+  ).join("");
+}
+document.getElementById("filters").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#filters button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); render(b.dataset.f);
+});
+render("All");
+</script>
+</body>
+</html>
