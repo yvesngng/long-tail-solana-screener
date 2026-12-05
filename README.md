@@ -5,7 +5,8 @@ A screener for Solana token pools that ranks what is actually moving and writes
 down *why* — every screened pool gets a score, a verdict, and a one-line reason,
 so the decision log is auditable instead of a black box.
 
-> Status (2026-12-04): scaffold + working local run. The free CoinGecko Analyst
+> Status (2026-12-06): public repo live, screener re-run 2026-12-06 with 20 pools
+> (top ZEREBRO / SOL, 90). The free CoinGecko Analyst
 > API key is still being applied for (form due 2026-12-12 23:59 UTC); until it
 > arrives the screener reads Solana pool data from CoinGecko's public on-chain
 > endpoint (GeckoTerminal), and switches to the keyed CoinGecko on-chain
@@ -70,7 +71,7 @@ capped at Monitor — new pools have no track record to trust yet.
 
 ## Submission checklist
 
-- [x] Public repo scaffold (this repo; push to GitHub pending)
+- [x] Public repo live ([yvesngng/long-tail-solana-screener](https://github.com/yvesngng/long-tail-solana-screener))
 - [x] Screener + decision log run locally
 - [ ] Free CoinGecko Analyst key (form due 2026-12-12 23:59 UTC)
 - [ ] Keyed-endpoint run + README screenshots/GIFs (2–4)
