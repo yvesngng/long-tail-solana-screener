@@ -23,6 +23,16 @@ so the decision log is auditable instead of a black box.
    (one entry per pool: score breakdown + verdict + reason).
 4. Serves a static dashboard from `dashboard/` (single self-contained file, rebuilt with `node scripts/build-dashboard.mjs` after each run).
 
+## Screenshots
+
+Dashboard from the 2026-12-06 run (20 pools, top ZEREBRO / SOL, 90 — Watch;
+P=NIS / SOL, 87 but capped at Monitor, pool only 22.6h old). Data provided by
+CoinGecko.
+
+![Dashboard — top of the board](docs/screenshots/dashboard-top.png)
+
+![Dashboard — full 20-pool board with CoinGecko attribution](docs/screenshots/dashboard-full.png)
+
 ## Quick start
 
 ```bash
@@ -74,7 +84,7 @@ capped at Monitor — new pools have no track record to trust yet.
 - [x] Public repo live ([yvesngng/long-tail-solana-screener](https://github.com/yvesngng/long-tail-solana-screener))
 - [x] Screener + decision log run locally
 - [ ] Free CoinGecko Analyst key (form due 2026-12-12 23:59 UTC)
-- [ ] Keyed-endpoint run + README screenshots/GIFs (2–4)
+- [ ] Keyed-endpoint run + README GIF (screenshots done, 2026-12-06 run)
 - [x] Static dashboard (`dashboard/index.html`, rebuilt from the latest run)
 - [ ] ≤3 min demo video + live demo link
 - [ ] Submit by 2026-12-15 23:59 UTC (Beijing 2026-12-16 07:59)
