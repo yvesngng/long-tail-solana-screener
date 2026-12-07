@@ -5,8 +5,8 @@ A screener for Solana token pools that ranks what is actually moving and writes
 down *why* — every screened pool gets a score, a verdict, and a one-line reason,
 so the decision log is auditable instead of a black box.
 
-> Status (2026-12-06): public repo live, screener re-run 2026-12-06 with 20 pools
-> (top ZEREBRO / SOL, 90). The free CoinGecko Analyst
+> Status (2026-12-07): public repo live, screener re-run 2026-12-07 with 20 pools
+> (top jellyjelly / SOL, 92; 10 Watch / 10 Monitor). The free CoinGecko Analyst
 > API key is still being applied for (form due 2026-12-12 23:59 UTC); until it
 > arrives the screener reads Solana pool data from CoinGecko's public on-chain
 > endpoint (GeckoTerminal), and switches to the keyed CoinGecko on-chain
@@ -25,9 +25,11 @@ so the decision log is auditable instead of a black box.
 
 ## Screenshots
 
-Dashboard from the 2026-12-06 run (20 pools, top ZEREBRO / SOL, 90 — Watch;
-P=NIS / SOL, 87 but capped at Monitor, pool only 22.6h old). Data provided by
+Dashboard from the 2026-12-07 run (20 pools, top jellyjelly / SOL, 92 — Watch;
+Blip / WBTC, 84 but capped at Monitor, pool only 13.7h old). Data provided by
 CoinGecko.
+
+Live demo: https://yvesngng.github.io/long-tail-solana-screener/
 
 ![Dashboard — top of the board](docs/screenshots/dashboard-top.png)
 
@@ -86,7 +88,8 @@ capped at Monitor — new pools have no track record to trust yet.
 - [ ] Free CoinGecko Analyst key (form due 2026-12-12 23:59 UTC)
 - [ ] Keyed-endpoint run + README GIF (screenshots done, 2026-12-06 run)
 - [x] Static dashboard (`dashboard/index.html`, rebuilt from the latest run)
-- [ ] ≤3 min demo video + live demo link
+- [x] Live demo link (GitHub Pages: https://yvesngng.github.io/long-tail-solana-screener/)
+- [ ] ≤3 min demo video (visual draft v0 built 2026-12-07, captioned, no voiceover yet — see `docs/demo-script.md`)
 - [ ] Submit by 2026-12-15 23:59 UTC (Beijing 2026-12-16 07:59)
 
 ## Attribution

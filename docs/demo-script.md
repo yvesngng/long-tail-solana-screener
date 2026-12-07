@@ -12,14 +12,14 @@ footage; no wallet, no transactions — read-only screener throughout.
 - "This screener scores every trending Solana pool 0–100 on three things:
   liquidity depth (40), real 24h trading activity (35), momentum (25)."
 - Show: `node src/screener.mjs` running; `out/pools.json` + `out/decision-log.json`
-  written; top of the Dec 6 board (ZEREBRO / SOL, 90, Watch).
+  written; top of the Dec 7 board (jellyjelly / SOL, 92, Watch).
 
 ## 1:00–1:40 — Why the decision log matters
 - "Every pool gets a verdict — Watch ≥70, Monitor 45–69, Skip below — and a
   one-line reason. Pools younger than 24h are capped at Monitor, however hot
   they look."
-- Show: a capped pool on the board (Dec 6 run: P=NIS / SOL, 87 points but
-  Monitor — pool only hours old); a thin-liquidity high-momentum pool that
+- Show: a capped pool on the board (Dec 7 run: Blip / WBTC, 84 points but
+  Monitor — pool only 13.7h old, +706.5% in 24h); a thin-liquidity high-momentum pool that
   does not top the board.
 
 ## 1:40–2:10 — The dashboard
