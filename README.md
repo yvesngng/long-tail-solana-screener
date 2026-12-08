@@ -5,8 +5,9 @@ A screener for Solana token pools that ranks what is actually moving and writes
 down *why* — every screened pool gets a score, a verdict, and a one-line reason,
 so the decision log is auditable instead of a black box.
 
-> Status (2026-12-07): public repo live, screener re-run 2026-12-07 with 20 pools
-> (top jellyjelly / SOL, 92; 10 Watch / 10 Monitor). The free CoinGecko Analyst
+> Status (2026-12-08): public repo live, screener re-run 2026-12-08 with 20 pools
+> (top SATINU / SOL, 87 — capped at Monitor, pool only 22.4h old; highest Watch
+> ZEC / SOL, 83; 11 Watch / 9 Monitor). The free CoinGecko Analyst
 > API key is still being applied for (form due 2026-12-12 23:59 UTC); until it
 > arrives the screener reads Solana pool data from CoinGecko's public on-chain
 > endpoint (GeckoTerminal), and switches to the keyed CoinGecko on-chain
